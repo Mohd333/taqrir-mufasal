@@ -189,6 +189,7 @@ function render(){
     if(!v||HEAD.includes(id)||SIGN.includes(id))return;
     const cls=["goals","desc"].includes(id)?"wide":["results","recs"].includes(id)?"half":"chip";
     const b=el("div","box "+cls);
+    if(cls==="half"){b.style.flex=Math.max(v.length,60)+" 1 0";b.style.minWidth="28%"} // العرض بحسب طول النص
     b.append(el("b","",label.replace(/ \(.*\)/,"")+(cls==="chip"?":":"")));
     const items=v.split("\n").map(x=>x.replace(/^[\s\-–•*]+/,"")).filter(Boolean);
     if(id==="goals"||(id==="results"&&items.length>1)){
