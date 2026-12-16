@@ -31,8 +31,8 @@ button{font:inherit;border:0;border-radius:8px;padding:10px;margin-top:8px;backg
 .chip{flex:1 1 auto;max-width:100%}
 .wide{flex:1 1 100%}.half{flex:1 1 46%}
 .wide b,.half b{display:block}
-.box ul{margin:0;padding:0 16px 0 0;display:flex;flex-wrap:wrap;column-gap:30px;white-space:normal}
-.box li{flex:1 1 40%}
+.box ul{margin:0;padding:0 18px 0 0;white-space:normal}
+.box li{margin:1px 0}
 #photos{flex:none;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:8px}
 #photos div{background-size:cover;background-position:center;border:2px solid var(--c);border-radius:8px}
 #photos div:only-child,#photos div:last-child:nth-child(odd){grid-column:1/-1}
@@ -190,8 +190,9 @@ function render(){
     const cls=["goals","desc"].includes(id)?"wide":["results","recs"].includes(id)?"half":"chip";
     const b=el("div","box "+cls);
     b.append(el("b","",label.replace(/ \(.*\)/,"")+(cls==="chip"?":":"")));
-    if(id==="goals"){
-      const u=el("ul");v.split("\n").map(x=>x.replace(/^[\s\-–•*]+/,"")).filter(Boolean).forEach(x=>u.append(el("li","",x)));b.append(u);
+    const items=v.split("\n").map(x=>x.replace(/^[\s\-–•*]+/,"")).filter(Boolean);
+    if(id==="goals"||(id==="results"&&items.length>1)){
+      const u=el("ul");items.forEach(x=>u.append(el("li","",x)));b.append(u);
     }else b.append(id==="super"?v.split("\n").filter(Boolean).join("، "):v);
     const inner=el("div");inner.append(...b.childNodes);b.append(inner);
     g.append(b);
@@ -301,4 +302,4 @@ try{apply(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 render();document.fonts.ready.then(fit);
 </script>
 </body>
-</html> 
+</html>
